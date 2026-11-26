@@ -48,6 +48,13 @@ Un modelo explicable entrenado con datos del mercado dominicano permitiría a un
 
 El autor publica dos versiones: `Hospedajes_RD-CLEANED`, que es el dataset original limpio, y `Hospedajes_RD-RAW`, con los valores ausentes rellenados mediante KNN. Usamos la versión `CLEANED` para hacer nosotros el tratamiento de ausentes y poder justificarlo.
 
+## Enfoque elegido
+
+**Tipo de problema.** Aprendizaje supervisado de **regresión**: queremos predecir un número (el precio por noche en USD) a partir de las características del anuncio.
+
+**Variable objetivo (target).** `PRECIO_USD`. Como su distribución es muy asimétrica (pocos anuncios muy caros), el modelo trabajará con el **logaritmo del precio** y la predicción se volverá a pasar a dólares al final.
+
+
 ### Ventajas
 
 - Cubre las principales zonas turísticas del país (Santo Domingo, Punta Cana, Puerto Plata, La Romana, Samaná, Juan Dolio, Bayahibe…).
