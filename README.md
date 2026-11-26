@@ -14,7 +14,7 @@ Proyecto de Aprendizaje Automático · CUNEF Universidad · Entrega 1 (formulaci
 | Alejandro Francisco Espí Pérez | alejandro.espi@cunef.edu |
 
 ---
-## 1. Problema de negocio
+## 1. Problema 
 
 República Dominicana es uno de los destinos turísticos más importantes del Caribe y bate récords de visitantes año tras año (TODO: cifra de 2025 con enlace a la fuente oficial, la misma que en `00_carga_y_tipos`). Una parte creciente de esa demanda se aloja fuera del circuito hotelero, en viviendas de alquiler turístico publicadas en plataformas como Airbnb.
 
