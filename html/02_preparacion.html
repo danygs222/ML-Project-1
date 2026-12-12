@@ -8067,7 +8067,7 @@ Mediana del precio → train: 90.0 | test: 95.0
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d73f912a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b891ccb5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8075,11 +8075,98 @@ Mediana del precio → train: 90.0 | test: 95.0
 <div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"Anuncios de 8 huéspedes en train sin dato de baños:"</span><span class="p">,</span>
+      <span class="n">train</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">train</span><span class="p">[</span><span class="s2">"MAX_HUESPEDES"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">8</span><span class="p">,</span> <span class="s2">"CANTIDAD_BAÑOS"</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">train</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"MAX_HUESPEDES"</span><span class="p">)[</span><span class="s2">"CANTIDAD_BAÑOS"</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Anuncios de 8 huéspedes en train sin dato de baños: 49
+MAX_HUESPEDES
+2.0     1.0
+3.0     1.0
+4.0     1.0
+5.0     2.0
+6.0     2.0
+7.0     2.0
+8.0     3.0
+9.0     3.0
+10.0    4.0
+11.0    5.0
+12.0    5.0
+13.0    5.5
+14.0    6.0
+15.0    5.0
+16.0    8.0
+Name: CANTIDAD_BAÑOS, dtype: float64
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=023ac88d">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Mediana general de baños (train):"</span><span class="p">,</span> <span class="n">train</span><span class="p">[</span><span class="s2">"CANTIDAD_BAÑOS"</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>
+Mediana general de baños (train): 1.0
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9c276e9c">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Qué vemos:</strong> la mediana de baños en entrenamiento crece con la capacidad: 1 baño hasta 4 huéspedes, 2 de 5 a 7, 3 con 8 y 9, y entre 4 y 8 en los alojamientos más grandes. Además, 49 anuncios de 8 huéspedes no tienen dato de baños.</p>
+<p><strong>Qué decidimos:</strong> imputar <code>CANTIDAD_BAÑOS</code> con la mediana de entrenamiento según el número de huéspedes, y no con la mediana general (1 baño). Con la mediana general, los 49 anuncios de 8 huéspedes sin dato quedarían con 1 baño, cuando la mediana real para esa capacidad es de 3. Eso distorsionaría tanto esta variable como el ratio de baños por huésped que creamos más adelante.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d73f912a">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">mediana_huespedes</span> <span class="o">=</span> <span class="n">train</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"ESPACIO_ALOJAMIENTO"</span><span class="p">)[</span><span class="s2">"MAX_HUESPEDES"</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">()</span>
-<span class="n">mediana_banos</span> <span class="o">=</span> <span class="n">train</span><span class="p">[</span><span class="s2">"CANTIDAD_BAÑOS"</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">()</span>
+<span class="n">mediana_banos</span> <span class="o">=</span> <span class="n">train</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"MAX_HUESPEDES"</span><span class="p">)[</span><span class="s2">"CANTIDAD_BAÑOS"</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">()</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="n">mediana_huespedes</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Mediana de baños (train):"</span><span class="p">,</span> <span class="n">mediana_banos</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Mediana de baños por número de huéspedes (train):"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">mediana_banos</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8096,7 +8183,25 @@ Mediana del precio → train: 90.0 | test: 95.0
 Alojamiento entero    4.0
 Habitación            2.0
 Name: MAX_HUESPEDES, dtype: float64
-Mediana de baños (train): 1.0
+
+Mediana de baños por número de huéspedes (train):
+MAX_HUESPEDES
+2.0     1.0
+3.0     1.0
+4.0     1.0
+5.0     2.0
+6.0     2.0
+7.0     2.0
+8.0     3.0
+9.0     3.0
+10.0    4.0
+11.0    5.0
+12.0    5.0
+13.0    5.5
+14.0    6.0
+15.0    5.0
+16.0    8.0
+Name: CANTIDAD_BAÑOS, dtype: float64
 </pre>
 </div>
 </div>
@@ -8107,13 +8212,14 @@ Mediana de baños (train): 1.0
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">for</span> <span class="n">conjunto</span> <span class="ow">in</span> <span class="p">[</span><span class="n">train</span><span class="p">,</span> <span class="n">test</span><span class="p">]:</span>
     <span class="n">relleno</span> <span class="o">=</span> <span class="n">conjunto</span><span class="p">[</span><span class="s2">"ESPACIO_ALOJAMIENTO"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">mediana_huespedes</span><span class="p">)</span>
     <span class="n">conjunto</span><span class="p">[</span><span class="s2">"MAX_HUESPEDES"</span><span class="p">]</span> <span class="o">=</span> <span class="n">conjunto</span><span class="p">[</span><span class="s2">"MAX_HUESPEDES"</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="n">relleno</span><span class="p">)</span>
-    <span class="n">conjunto</span><span class="p">[</span><span class="s2">"CANTIDAD_BAÑOS"</span><span class="p">]</span> <span class="o">=</span> <span class="n">conjunto</span><span class="p">[</span><span class="s2">"CANTIDAD_BAÑOS"</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="n">mediana_banos</span><span class="p">)</span>
+    <span class="n">relleno_banos</span> <span class="o">=</span> <span class="n">conjunto</span><span class="p">[</span><span class="s2">"MAX_HUESPEDES"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">mediana_banos</span><span class="p">)</span>
+    <span class="n">conjunto</span><span class="p">[</span><span class="s2">"CANTIDAD_BAÑOS"</span><span class="p">]</span> <span class="o">=</span> <span class="n">conjunto</span><span class="p">[</span><span class="s2">"CANTIDAD_BAÑOS"</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="n">relleno_banos</span><span class="p">)</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Ausentes en train:"</span><span class="p">,</span> <span class="n">train</span><span class="p">[[</span><span class="s2">"MAX_HUESPEDES"</span><span class="p">,</span> <span class="s2">"CANTIDAD_BAÑOS"</span><span class="p">]]</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Ausentes en test:"</span><span class="p">,</span> <span class="n">test</span><span class="p">[[</span><span class="s2">"MAX_HUESPEDES"</span><span class="p">,</span> <span class="s2">"CANTIDAD_BAÑOS"</span><span class="p">]]</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
@@ -8145,13 +8251,13 @@ Ausentes en test: {'MAX_HUESPEDES': 0, 'CANTIDAD_BAÑOS': 0}
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><strong>Qué vemos:</strong></p>
 <ul>
-<li>Medianas calculadas solo con entrenamiento: 2 huéspedes en las habitaciones y 4 en los alojamientos enteros, y 1 baño.</li>
+<li>Medianas calculadas solo con entrenamiento: 2 huéspedes en las habitaciones y 4 en los alojamientos enteros; para los baños, la mediana según el número de huéspedes (tabla anterior).</li>
 <li>Tras imputar, no quedan ausentes en <code>MAX_HUESPEDES</code> ni en <code>CANTIDAD_BAÑOS</code>, ni en entrenamiento ni en prueba.</li>
 </ul>
 <p><strong>Qué decidimos:</strong></p>
 <ul>
 <li>Imputar <code>MAX_HUESPEDES</code> con la mediana según el tipo de espacio, porque casi todos sus ausentes son habitaciones (apartado 3.2 del EDA) y la mediana general les asignaría más huéspedes de lo habitual.</li>
-<li>Imputar <code>CANTIDAD_BAÑOS</code> con la mediana, para poder compararla en el notebook 03 con y sin esta variable.</li>
+<li>Imputar <code>CANTIDAD_BAÑOS</code> con la mediana según el número de huéspedes, para poder compararla en el notebook 03 con y sin esta variable.</li>
 <li>Calcular las medianas solo con entrenamiento y aplicarlas a los dos conjuntos. La prueba representa anuncios futuros: al preparar un anuncio nuevo, solo conoceríamos lo aprendido con los datos de entrenamiento.</li>
 <li>La mediana de huéspedes de los alojamientos enteros es 4, y no 5 como en el EDA, porque aquí solo se calcula con los anuncios de entrenamiento.</li>
 </ul>
@@ -8163,7 +8269,7 @@ Ausentes en test: {'MAX_HUESPEDES': 0, 'CANTIDAD_BAÑOS': 0}
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">for</span> <span class="n">conjunto</span> <span class="ow">in</span> <span class="p">[</span><span class="n">train</span><span class="p">,</span> <span class="n">test</span><span class="p">]:</span>
@@ -8180,7 +8286,7 @@ Ausentes en test: {'MAX_HUESPEDES': 0, 'CANTIDAD_BAÑOS': 0}
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[7]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[9]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -8253,7 +8359,7 @@ Ausentes en test: {'MAX_HUESPEDES': 0, 'CANTIDAD_BAÑOS': 0}
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">for</span> <span class="n">conjunto</span> <span class="ow">in</span> <span class="p">[</span><span class="n">train</span><span class="p">,</span> <span class="n">test</span><span class="p">]:</span>
@@ -8309,10 +8415,348 @@ Mismas columnas en train y test: True
 <p><em>Selección de variables</em> (decidida en el EDA):</p>
 <ul>
 <li><strong>Se usan:</strong> <code>MAX_HUESPEDES</code>, <code>ESPACIO_ENTERO</code>, las 6 columnas de zona, y las variables de superanfitrión, reserva inmediata, cancelación gratuita y llegada autónoma.</li>
-<li><strong>Se probará con y sin</strong> <code>CANTIDAD_BAÑOS</code> en el notebook 03.</li>
+<li><strong>Se probarán con y sin</strong> <code>CANTIDAD_BAÑOS</code> y la variable nueva <code>BANOS_POR_HUESPED</code> (más abajo) en el notebook 03.</li>
 <li><strong>No se usan:</strong> <code>CANTIDAD_HABITACIONES</code> ni <code>CANTIDAD_CAMAS</code>, por su alta correlación con <code>MAX_HUESPEDES</code> (apartado 5.4 del EDA); <code>TIPO_ALOJAMIENTO</code> ni <code>FLAG_ACEPT_MASCOTAS</code>, porque no separan precios (apartado 5.5); y <code>TITULO_ALOJAMIENTO</code>, que solo se usa para separar los datos.</li>
 <li><strong>No creamos el precio por huésped como variable</strong>, aunque lo usamos en el EDA (hipótesis 3): se calcula con el precio, que es lo que queremos predecir, y en un anuncio nuevo no se conocería. Sería fuga de información.</li>
 </ul>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=35ef6c69">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">for</span> <span class="n">conjunto</span> <span class="ow">in</span> <span class="p">[</span><span class="n">train</span><span class="p">,</span> <span class="n">test</span><span class="p">]:</span>
+    <span class="n">conjunto</span><span class="p">[</span><span class="s2">"BANOS_POR_HUESPED"</span><span class="p">]</span> <span class="o">=</span> <span class="n">conjunto</span><span class="p">[</span><span class="s2">"CANTIDAD_BAÑOS"</span><span class="p">]</span> <span class="o">/</span> <span class="n">conjunto</span><span class="p">[</span><span class="s2">"MAX_HUESPEDES"</span><span class="p">]</span>
+
+<span class="n">train</span><span class="p">[</span><span class="s2">"BANOS_POR_HUESPED"</span><span class="p">]</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[11]:</div>
+<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
+<pre>count    3862.00
+mean        0.41
+std         0.13
+min         0.06
+25%         0.33
+50%         0.42
+75%         0.50
+max         2.00
+Name: BANOS_POR_HUESPED, dtype: float64</pre>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=65abf0b1">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">train</span><span class="p">[</span><span class="n">train</span><span class="p">[</span><span class="s2">"BANOS_POR_HUESPED"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">][[</span><span class="s2">"GRUPO"</span><span class="p">,</span> <span class="s2">"ESPACIO_ALOJAMIENTO"</span><span class="p">,</span> <span class="s2">"MAX_HUESPEDES"</span><span class="p">,</span> <span class="s2">"CANTIDAD_BAÑOS"</span><span class="p">,</span> <span class="s2">"PRECIO_USD"</span><span class="p">]]</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[12]:</div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>GRUPO</th>
+<th>ESPACIO_ALOJAMIENTO</th>
+<th>MAX_HUESPEDES</th>
+<th>CANTIDAD_BAÑOS</th>
+<th>PRECIO_USD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>4230</th>
+<td>feliz descanso</td>
+<td>Habitación</td>
+<td>2.0</td>
+<td>4.0</td>
+<td>350.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b2cb0f93">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">tramo_holgura</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">qcut</span><span class="p">(</span><span class="n">train</span><span class="p">[</span><span class="s2">"BANOS_POR_HUESPED"</span><span class="p">],</span> <span class="n">q</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">duplicates</span><span class="o">=</span><span class="s2">"drop"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">train</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">tramo_holgura</span><span class="p">,</span> <span class="n">observed</span><span class="o">=</span><span class="kc">True</span><span class="p">)[</span><span class="s2">"PRECIO_USD"</span><span class="p">]</span><span class="o">.</span><span class="n">agg</span><span class="p">([</span><span class="s2">"count"</span><span class="p">,</span> <span class="s2">"median"</span><span class="p">]))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Correlación de Spearman con el precio (train):"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">train</span><span class="p">[[</span><span class="s2">"PRECIO_USD"</span><span class="p">,</span> <span class="s2">"BANOS_POR_HUESPED"</span><span class="p">,</span> <span class="s2">"MAX_HUESPEDES"</span><span class="p">]]</span><span class="o">.</span><span class="n">corr</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"spearman"</span><span class="p">)[</span><span class="s2">"PRECIO_USD"</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>                   count  median
+BANOS_POR_HUESPED               
+(0.0615, 0.333]     1533    90.0
+(0.333, 0.417]       408   231.0
+(0.417, 0.5]        1804    70.0
+(0.5, 2.0]           117   200.0
+
+Correlación de Spearman con el precio (train):
+PRECIO_USD           1.00
+BANOS_POR_HUESPED   -0.11
+MAX_HUESPEDES        0.72
+Name: PRECIO_USD, dtype: float64
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f5b1f1d7">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">train</span><span class="o">.</span><span class="n">pivot_table</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="s2">"MAX_HUESPEDES"</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="s2">"CANTIDAD_BAÑOS"</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="s2">"PRECIO_USD"</span><span class="p">,</span>
+                  <span class="n">aggfunc</span><span class="o">=</span><span class="s2">"median"</span><span class="p">)</span><span class="o">.</span><span class="n">loc</span><span class="p">[[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[14]:</div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th>CANTIDAD_BAÑOS</th>
+<th>1.0</th>
+<th>2.0</th>
+<th>3.0</th>
+<th>4.0</th>
+</tr>
+<tr>
+<th>MAX_HUESPEDES</th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>2.0</th>
+<td>47.0</td>
+<td>52.0</td>
+<td>NaN</td>
+<td>350.0</td>
+</tr>
+<tr>
+<th>4.0</th>
+<td>69.0</td>
+<td>100.0</td>
+<td>110.0</td>
+<td>NaN</td>
+</tr>
+<tr>
+<th>6.0</th>
+<td>94.0</td>
+<td>125.0</td>
+<td>219.0</td>
+<td>200.0</td>
+</tr>
+<tr>
+<th>8.0</th>
+<td>135.0</td>
+<td>134.0</td>
+<td>246.0</td>
+<td>318.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e0a6f126">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">train</span><span class="o">.</span><span class="n">pivot_table</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="s2">"MAX_HUESPEDES"</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="s2">"CANTIDAD_BAÑOS"</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="s2">"PRECIO_USD"</span><span class="p">,</span>
+                  <span class="n">aggfunc</span><span class="o">=</span><span class="s2">"count"</span><span class="p">)</span><span class="o">.</span><span class="n">loc</span><span class="p">[[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[15]:</div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th>CANTIDAD_BAÑOS</th>
+<th>1.0</th>
+<th>2.0</th>
+<th>3.0</th>
+<th>4.0</th>
+</tr>
+<tr>
+<th>MAX_HUESPEDES</th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>2.0</th>
+<td>1090.0</td>
+<td>21.0</td>
+<td>NaN</td>
+<td>1.0</td>
+</tr>
+<tr>
+<th>4.0</th>
+<td>513.0</td>
+<td>369.0</td>
+<td>19.0</td>
+<td>NaN</td>
+</tr>
+<tr>
+<th>6.0</th>
+<td>62.0</td>
+<td>467.0</td>
+<td>140.0</td>
+<td>9.0</td>
+</tr>
+<tr>
+<th>8.0</th>
+<td>10.0</td>
+<td>70.0</td>
+<td>132.0</td>
+<td>35.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dd921645">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Variable nueva: baños por huésped (<code>BANOS_POR_HUESPED</code>)</strong></p>
+<p>Creamos un ratio entre baños y huéspedes para medir la holgura del alojamiento: con la misma capacidad, más baños por persona podría indicar un alojamiento de más categoría. Se calcula fila a fila con datos que el anfitrión conoce al publicar y no usa el precio, así que no hay fuga de información.</p>
+<p><strong>Qué vemos:</strong></p>
+<ul>
+<li>La mediana del ratio es 0,42 (media 0,41) y la mitad de los anuncios está entre 0,33 y 0,50. El máximo, 2,0, corresponde a un único anuncio de tipo habitación con 2 huéspedes y 4 baños.</li>
+<li>Mirada sola, la variable no sigue el precio: la correlación de Spearman es −0,11 y las medianas por cuartil no crecen de forma ordenada (90, 231, 70 y 200 USD). El ratio mezcla holgura con tamaño: un alojamiento pequeño con 1 baño para 2 huéspedes tiene un ratio de 0,50 y suele ser barato.</li>
+<li>Comparando alojamientos de la misma capacidad, el precio sí sube con los baños: con 4 huéspedes, de 69 USD con 1 baño a 110 con 3; con 6, de 94 a 219; con 8, de 135 con 1 baño a 318 con 4.</li>
+</ul>
+<p><strong>Qué decidimos:</strong> guardar <code>BANOS_POR_HUESPED</code> para probarla en el notebook 03 junto a <code>MAX_HUESPEDES</code>, que es como puede aportar información: el modelo compara alojamientos de la misma capacidad. Se quedará en el modelo solo si mejora el error en la validación cruzada. Conservamos el anuncio con ratio 2,0 porque es un único caso.</p>
 </div>
 </div>
 </div>
@@ -8332,14 +8776,14 @@ Mismas columnas en train y test: True
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">COLS_ZONA</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">zonas_train</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
 <span class="n">COLUMNAS_FINALES</span> <span class="o">=</span> <span class="p">[</span>
     <span class="s2">"GRUPO"</span><span class="p">,</span> <span class="s2">"UBICACION"</span><span class="p">,</span> <span class="s2">"ESPACIO_ALOJAMIENTO"</span><span class="p">,</span> <span class="s2">"PRECIO_USD"</span><span class="p">,</span> <span class="s2">"LOG_PRECIO"</span><span class="p">,</span>
     <span class="s2">"MAX_HUESPEDES"</span><span class="p">,</span> <span class="s2">"CANTIDAD_BAÑOS"</span><span class="p">,</span> <span class="s2">"ESPACIO_ENTERO"</span><span class="p">,</span>
-    <span class="s2">"ES_SUPER_ANFITRION"</span><span class="p">,</span> <span class="s2">"FLAG_RESERV_INMEDIATA"</span><span class="p">,</span> <span class="s2">"FLAG_CANCELAC_GRATUITA"</span><span class="p">,</span> <span class="s2">"FLAG_LLEGADA_AUTONOMA"</span><span class="p">,</span>
+    <span class="s2">"ES_SUPER_ANFITRION"</span><span class="p">,</span> <span class="s2">"FLAG_RESERV_INMEDIATA"</span><span class="p">,</span> <span class="s2">"FLAG_CANCELAC_GRATUITA"</span><span class="p">,</span> <span class="s2">"FLAG_LLEGADA_AUTONOMA"</span><span class="p">,</span> <span class="s2">"BANOS_POR_HUESPED"</span>
 <span class="p">]</span> <span class="o">+</span> <span class="n">COLS_ZONA</span>
 
 <span class="n">train</span><span class="p">[</span><span class="n">COLUMNAS_FINALES</span><span class="p">]</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s2">"../data/processed/train.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
@@ -8358,7 +8802,7 @@ Mismas columnas en train y test: True
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Train: (3862, 18) | Test: (967, 18)
+<pre>Train: (3862, 19) | Test: (967, 19)
 </pre>
 </div>
 </div>
@@ -8373,7 +8817,8 @@ Mismas columnas en train y test: True
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="5.-Conclusiones"><strong>5. Conclusiones</strong><a class="anchor-link" href="#5.-Conclusiones">¶</a></h2><ul>
 <li>Separamos los datos en entrenamiento (3.862 anuncios) y prueba (967, un 20 %) por títulos, para que anuncios con el mismo título no queden a ambos lados. Los dos conjuntos tienen una mediana de precio y un reparto por zonas parecidos, aunque la prueba tiene algo más de anuncios de La Romana, la zona más cara.</li>
-<li>Imputamos <code>MAX_HUESPEDES</code> y <code>CANTIDAD_BAÑOS</code> con medianas calculadas solo con entrenamiento, transformamos el precio con logaritmo y codificamos el tipo de espacio y la zona como variables 0/1.</li>
+<li>Imputamos <code>MAX_HUESPEDES</code> con la mediana según el tipo de espacio y <code>CANTIDAD_BAÑOS</code> con la mediana según el número de huéspedes, ambas calculadas solo con entrenamiento. La mediana general de baños (1) habría asignado un solo baño a villas grandes sin dato.</li>
+<li>Transformamos el precio con logaritmo, codificamos el tipo de espacio y la zona como variables 0/1, y creamos una variable nueva, baños por huésped, que mide la holgura del alojamiento y se probará en el notebook 03.</li>
 <li>Los conjuntos se guardan en <code>data/processed/train.csv</code> y <code>data/processed/test.csv</code>. El notebook 03 compara los modelos candidatos con validación cruzada sobre entrenamiento, y la prueba solo se usa en la evaluación final.</li>
 </ul>
 </div>
