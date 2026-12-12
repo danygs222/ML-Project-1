@@ -15,14 +15,15 @@ Proyecto de Aprendizaje Automático · CUNEF Universidad · Entrega 1 (formulaci
 
 ---
 ## 1.Descripción del problema de negocio
+---
 
-República Dominicana es uno de los destinos turísticos más importantes del Caribe. El crecimeinto de la actividad turistica ha favorecido el desarrollo de direfentes alernativas de alojamiento, entre ellas las viviendas de alquiler turístico publicadas en plataformas como Airbnb.
+Según la Presidencia de la República Dominicana (2026), en 2025 el país recibió 11.676.901 visitantes, un récord histórico (Presidencia de la República Dominicana, 2026). El crecimiento de la actividad turística ha favorecido el desarrollo de diferentes alternativas de alojamiento, entre ellas las viviendas de alquiler turístico publicadas en plataformas como Airbnb.
 
-Para los propietarios y pequeños anfitriones, establecer un precio adecuado por noche es una decision importante. Un precio demasiado elevado puede reducir la competitividad del alojamiento frente a otras opciones similares, mientras que uno demasiado bajo puede suponer una perdida de ingresos. 
+Para los propietarios y pequeños anfitriones, establecer un precio adecuado por noche es una decisión importante. Un precio demasiado elevado puede reducir la competitividad del alojamiento frente a otras opciones similares, mientras que uno demasiado bajo puede suponer una pérdida de ingresos. 
 
-Actualment, muchos de esos anuncios los gestionan mediante comparaciones manuales con otros o utilizando hrramientas de recomendación de precios. Sin embargo, estas alternativas pueden resultar subjetivas, poco transparentes o tener un coste adicional.
+Actualmente, muchos de esos anuncios los gestionan mediante comparaciones manuales con otros o utilizando herramientas de recomendación de precios. Sin embargo, estas alternativas pueden resultar subjetivas, poco transparentes o tener un coste adicional.
 
-En referencia a lo anterior, se propone desarrollar un modelo de Aprendizaje Automático que permita estimar un precio de referencia por noche a partir de las características de cada alojameinto y de las consiciones del mercado turístico dominicano. 
+En referencia a lo anterior, se propone desarrollar un modelo de Aprendizaje Automático que permita estimar un precio de referencia por noche a partir de las características de cada alojamiento y de las condiciones del mercado turístico dominicano. 
 
 **Pregunta de negocio:** 
 
@@ -33,17 +34,17 @@ El objetivo es ofrecer una estimación que sirva de referencia a los anfitriones
 ---
 ### Carencias de las soluciones actuales
 
-* **Fijación el precio a mano** comparando anuncios parecidos es lento, subjetivo y difícil de hacer bien cuando el mercado tiene miles de anuncios.
-* **Herramientas de recomendacion de las plataformas:** las sugerencias no siempre permiten conocer que variables influyen en el precio ni como se calcula la recomendacion.
-* **Las herramientas comerciales de precios dinámicos** son de pago y están pensadas sobre todo para gestores profesionales con muchos anuncios.
+* **Fijación del precio a mano** comparando anuncios parecidos es lento, subjetivo y difícil de hacer bien cuando el mercado tiene miles de anuncios. De acuerdo con Vanian (2015), la propia Airbnb reconoció que ajustar los precios a mano suponía demasiado trabajo para sus anfitriones.
+* **Herramientas de recomendación de las plataformas:** las sugerencias no siempre permiten conocer que variables influyen en el precio ni como se calcula la recomendacion. Además, según Foroughifar y Mehta (2026), su adopción es baja porque los anfitriones desconfían de su rendimiento. 
+* **Las herramientas comerciales de precios dinámicos** son de pago (PriceLabs, s.f.) y están pensadas sobre todo para gestores profesionales con muchos anuncios.
 
 Un modelo explicable entrenado con datos del mercado dominicano permitiría a un anfitrión pequeño obtener una referencia de precios basadas en las características de sus alojamientos. 
 
 ---
-
 ### 2. Origen y descripción de los datos
+---
 
-Para desarrollar el proyecto utilizamos el conjunto de datos de Airbnb Places in Dominican Republic, publicado en Melendey Data en junio de 2024. 
+Para desarrollar el proyecto utilizamos el conjunto de datos de Airbnb Places in Dominican Republic, publicado por Grullón Jiménez y Mariano (2024) en Mendeley Data.
 
 * **Nombre:** Airbnb Places in Dominican Republic
 * **Autor:** Juan Manuel Grullón Jiménez y Deyslen Mariano.
@@ -60,12 +61,16 @@ El conjunto de datos contiene información sobre anuncios de alojamientos turís
 
 El autor publica dos versiones: `Hospedajes_RD-CLEANED`, que es el dataset original limpio, y `Hospedajes_RD-RAW`, con los valores ausentes rellenados mediante KNN. Usamos la versión `CLEANED` para realizar nosotros el tratamiento de ausentes y justificar las decisiones tomadas durante el análisis exploratorio, sin partir de una versión cuyos valores ya hubieran sido imputados.
 
+---
+
 ### Ventajas del conjunto de datos
 
 * Incluye alojamientos de las principales zonas turísticas de República Dominicana.
 * Contiene información sobre precios y características relevantes para estimar el valor de un alojamiento
 * Tiene un tamaño adecuado para realizar un análisis exploratorio y desarrollar modelos de predicción
 * Procede de una fuente académica que proporciona un DOI, lo que facilita su identificación y consulta.
+
+---
 
 ### Desventajas
 * Datos temporales: corresponden a una única recogida, por lo que no permiten analizar directamente la evolución temporal ni la estacionalidad de los precios.
@@ -78,9 +83,11 @@ Estas limitaciones se han tenido en cuenta durante el análisis exploratorio y e
 
 ---
 ## 3. Planteamiento del problema en términos de Aprendizaje Automático
+---
 
 El proyecto se plantea como un problema de **aprendizaje supervisado de regresión**, ya que buscamos predecir una variable numérica continua: el precio por noche de un alojamiento expresado en dólares estadounidenses (USD).
 
+---
 ### Variable objetivo (target)
 
 La variable objetivo es PRECIO_USD, que representa el precio por noche del alojamiento.
@@ -89,6 +96,7 @@ Durante el EDA observamos que esta variable presenta una distribución muy asim�
 
 Por este motivo, se plantea utilizar su transformación logarítmica, log(PRECIO_USD), como variable objetivo durante el entrenamiento. Posteriormente, las predicciones se transformarán nuevamente a dólares para facilitar su interpretación.
 
+---
 ### Variables predictoras (features)
 
 Se han identificado las siguientes variables como candidatas para explicar el precio:
@@ -100,8 +108,8 @@ Se han identificado las siguientes variables como candidatas para explicar el pr
 * Número de baños: CANTIDAD_BAÑOS, cuya utilidad se comprobará comparando los resultados de los modelos con y sin esta variable.
 
 ---
-
 ## 4. Análisis exploratorio de datos (EDA)
+---
 
 El análisis exploratorio se ha desarrollado mediante un notebook de Jupyter, con el objetivo de conocer la estructura del conjunto de datos, evaluar su calidad, identificar patrones y estudiar las relaciones entre las características de los alojamientos y sus precios.
 
@@ -126,8 +134,8 @@ El notebook recoge los resultados, las visualizaciones y las decisiones tomadas 
 * **El tipo de alojamiento y aceptar mascotas** apenas separan precios, y las etiquetas que ponen los anfitriones no siempre son fiables.
 
 ---
-
 ## 5. Plan de trabajo
+---
 
 El proyecto se desarrollará de forma progresiva, siguiendo las distintas fases del proceso de Aprendizaje Automático.
 
@@ -143,8 +151,8 @@ El proyecto se desarrollará de forma progresiva, siguiendo las distintas fases 
 | 8. Conclusiones | Interpretación de los resultados y valoración de la utilidad del modelo para el problema de negocio. | 
 
 ---
-
 ## 6. Estructura del repositorio
+---
 
 ML-Project-1/
 ├── README.md
@@ -160,6 +168,8 @@ ML-Project-1/
     ├── 01_EDA.html
     └── archivo_primera_entrega/
 
+---
+
 ### Descripción de los directorios y archivos
 
 * `data/raw/`: contiene el conjunto de datos original utilizado en el proyecto.
@@ -171,8 +181,8 @@ ML-Project-1/
 * `.gitignore`: indica los archivos que Git no debe incluir en el repositorio.
 
 ---
-
 ## 7. Instrucciones para ejecutar el proyecto
+---
 
 Para reproducir el análisis exploratorio es necesario disponer de Python y Jupyter Notebook o JupyterLab.
 
@@ -212,8 +222,8 @@ Una vez abierto, acceder a `notebooks/01_EDA.ipynb` y ejecutar las celdas en ord
 También se puede consultar el análisis sin ejecutar el código mediante el archivo HTML disponible en el directorio `html/`.
 
 --- 
-
 ## 8. Control de versiones
+---
 
 El desarrollo del proyecto se realiza mediante Git y GitHub, utilizando ramas independientes para los integrantes del grupo y una rama principal (`main`) que contiene la versión integrada del trabajo.
 
@@ -221,9 +231,9 @@ El repositorio permite mantener un registro de los cambios realizados mediante c
 
 Repositorio del proyecto: https://github.com/danygs222/ML-Project-1
 
+---
 ## Referencias
-
-## Referencias
+---
 
 Foroughifar, M., & Mehta, N. (2026). The challenges of deploying an algorithmic pricing tool: Evidence from Airbnb. *Marketing Science*. https://doi.org/10.1287/mksc.2024.0964
 
