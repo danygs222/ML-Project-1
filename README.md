@@ -1,6 +1,6 @@
 # Predicción del precio por noche de alojamientos Airbnb en República Dominicana
 
-Proyecto de Aprendizaje Automático · CUNEF Universidad · Entrega 1 (formulación del problema y EDA)
+Proyecto de Aprendizaje Automático · CUNEF Universidad · Entrega final
 
 **Repositorio:** https://github.com/danygs222/ML-Project-1
 
@@ -14,226 +14,270 @@ Proyecto de Aprendizaje Automático · CUNEF Universidad · Entrega 1 (formulaci
 | Alejandro Francisco Espí Pérez | alejandro.espi@cunef.edu |
 
 ---
-## 1.Descripción del problema de negocio
+## 1. Descripción del problema de negocio
 ---
 
-Según la Presidencia de la República Dominicana (2026), en 2025 el país recibió 11.676.901 visitantes, un récord histórico (Presidencia de la República Dominicana, 2026). El crecimiento de la actividad turística ha favorecido el desarrollo de diferentes alternativas de alojamiento, entre ellas las viviendas de alquiler turístico publicadas en plataformas como Airbnb.
+Según la Presidencia de la República Dominicana (2026), en 2025 el país recibió 11.676.901 visitantes, un récord histórico. El crecimiento de la actividad turística ha favorecido el desarrollo de diferentes alternativas de alojamiento, entre ellas las viviendas de alquiler turístico publicadas en plataformas como Airbnb.
 
-Para los propietarios y pequeños anfitriones, establecer un precio adecuado por noche es una decisión importante. Un precio demasiado elevado puede reducir la competitividad del alojamiento frente a otras opciones similares, mientras que uno demasiado bajo puede suponer una pérdida de ingresos. 
+Para los propietarios y pequeños anfitriones, establecer un precio adecuado por noche es una decisión importante. Un precio demasiado elevado puede reducir la competitividad del alojamiento frente a otras opciones similares, mientras que uno demasiado bajo puede suponer una pérdida de ingresos.
 
-Actualmente, muchos de esos anuncios los gestionan mediante comparaciones manuales con otros o utilizando herramientas de recomendación de precios. Sin embargo, estas alternativas pueden resultar subjetivas, poco transparentes o tener un coste adicional.
+Actualmente, muchos de estos anuncios fijan su precio mediante comparaciones manuales con otros anuncios o con herramientas de recomendación de precios. Sin embargo, estas alternativas pueden resultar subjetivas, poco transparentes o tener un coste adicional.
 
-En referencia a lo anterior, se propone desarrollar un modelo de Aprendizaje Automático que permita estimar un precio de referencia por noche a partir de las características de cada alojamiento y de las condiciones del mercado turístico dominicano. 
+Por ello, proponemos desarrollar un modelo de Aprendizaje Automático que estime un precio de referencia por noche a partir de las características de cada alojamiento y de las condiciones del mercado turístico dominicano.
 
-**Pregunta de negocio:** 
+**Pregunta de negocio:**
 
 ¿Cuál es el precio por noche adecuado según el mercado para un alojamiento con una zona, un tipo de espacio, una capacidad y condiciones de reserva determinadas?
 
-El objetivo es ofrecer una estimación que sirva de referencia a los anfitriones para tomar decisiones de fijación de precios. 
+El objetivo es ofrecer una estimación que sirva de referencia a los anfitriones para tomar decisiones de fijación de precios.
 
 ---
 ### Carencias de las soluciones actuales
 
-* **Fijación del precio a mano** comparando anuncios parecidos es lento, subjetivo y difícil de hacer bien cuando el mercado tiene miles de anuncios. De acuerdo con Vanian (2015), la propia Airbnb reconoció que ajustar los precios a mano suponía demasiado trabajo para sus anfitriones.
-* **Herramientas de recomendación de las plataformas:** las sugerencias no siempre permiten conocer que variables influyen en el precio ni como se calcula la recomendacion. Además, según Foroughifar y Mehta (2026), su adopción es baja porque los anfitriones desconfían de su rendimiento. 
-* **Las herramientas comerciales de precios dinámicos** son de pago (PriceLabs, s.f.) y están pensadas sobre todo para gestores profesionales con muchos anuncios.
+* **Fijación del precio a mano:** comparar anuncios parecidos es lento, subjetivo y difícil de hacer bien cuando el mercado tiene miles de anuncios. De acuerdo con Vanian (2015), la propia Airbnb reconoció que ajustar los precios a mano suponía demasiado trabajo para sus anfitriones.
+* **Herramientas de recomendación de las plataformas:** las sugerencias no siempre permiten conocer qué variables influyen en el precio ni cómo se calcula la recomendación. Además, según Foroughifar y Mehta (2026), su adopción es baja porque los anfitriones desconfían de su rendimiento.
+* **Herramientas comerciales de precios dinámicos:** son de pago (PriceLabs, s. f.) y están pensadas sobre todo para gestores profesionales con muchos anuncios.
 
-Un modelo explicable entrenado con datos del mercado dominicano permitiría a un anfitrión pequeño obtener una referencia de precios basadas en las características de sus alojamientos. 
+Un modelo explicable entrenado con datos del mercado dominicano permitiría a un anfitrión pequeño obtener una referencia de precio basada en las características de su alojamiento.
 
 ---
-### 2. Origen y descripción de los datos
+## 2. Origen y descripción de los datos
 ---
 
-Para desarrollar el proyecto utilizamos el conjunto de datos de Airbnb Places in Dominican Republic, publicado por Grullón Jiménez y Mariano (2024) en Mendeley Data.
+Utilizamos el conjunto de datos *Airbnb Places in Dominican Republic*, publicado por Grullón Jiménez y Mariano (2024) en Mendeley Data.
 
-* **Nombre:** Airbnb Places in Dominican Republic
-* **Autor:** Juan Manuel Grullón Jiménez y Deyslen Mariano.
-* **Publicado en:** Mendeley Data.
-* **Fecha de publicación:** junio de 2024 
-* **Versión:** 1
+* **Autores:** Juan Manuel Grullón Jiménez y Deyslen Mariano.
+* **Publicado en:** Mendeley Data, junio de 2024, versión 1.
 * **Enlace:** https://data.mendeley.com/datasets/vpvbx5hypr/1
 * **DOI:** 10.17632/vpvbx5hypr.1
-* **Archivo utilizado:** `Hospedajes_RD-CLEANED.csv`.
-* **Formato:** CSV.
-* **Codificación:** cp1252.
+* **Archivo utilizado:** `Hospedajes_RD-CLEANED.csv` (CSV, codificación cp1252).
 
-El conjunto de datos contiene información sobre anuncios de alojamientos turísticos en República Dominicana, incluyendo características como el tipo de alojamiento, la ubicación, la capacidad máxima de huéspedes, las habitaciones, las camas, los baños, las condiciones de reserva y el precio por noche.
+El conjunto de datos contiene anuncios de alojamientos turísticos en República Dominicana, con el tipo de alojamiento, la ubicación, la capacidad máxima de huéspedes, las habitaciones, las camas, los baños, las condiciones de reserva y el precio por noche.
 
-El autor publica dos versiones: `Hospedajes_RD-CLEANED`, que es el dataset original limpio, y `Hospedajes_RD-RAW`, con los valores ausentes rellenados mediante KNN. Usamos la versión `CLEANED` para realizar nosotros el tratamiento de ausentes y justificar las decisiones tomadas durante el análisis exploratorio, sin partir de una versión cuyos valores ya hubieran sido imputados.
-
----
+Los autores publican dos versiones: `Hospedajes_RD-CLEANED` y `Hospedajes_RD-RAW`, esta última con los valores ausentes rellenados mediante KNN. Usamos la versión `CLEANED` para hacer nosotros el tratamiento de ausentes y justificar cada decisión, sin partir de valores ya imputados.
 
 ### Ventajas del conjunto de datos
 
-* Incluye alojamientos de las principales zonas turísticas de República Dominicana.
-* Contiene información sobre precios y características relevantes para estimar el valor de un alojamiento
-* Tiene un tamaño adecuado para realizar un análisis exploratorio y desarrollar modelos de predicción
-* Procede de una fuente académica que proporciona un DOI, lo que facilita su identificación y consulta.
-
----
+* Incluye alojamientos de las principales zonas turísticas del país.
+* Contiene el precio y características relevantes para estimarlo.
+* Tiene un tamaño adecuado para el análisis exploratorio y el modelado.
+* Procede de una fuente académica con DOI, lo que facilita su identificación y consulta.
 
 ### Desventajas
-* Datos temporales: corresponden a una única recogida, por lo que no permiten analizar directamente la evolución temporal ni la estacionalidad de los precios.
-* Valores ausentes: algunos datos faltantes aparecen representados mediante el texto No encontrado, en lugar de celdas vacías.
-* Problemas de calidad: se identificaron registros duplicados, identificadores dañados y valores erróneos o inconsistentes.
-* Distribución geográfica desigual: algunas ubicaciones concentran una mayor cantidad de anuncios que otras.
-* Información limitada: no se incluyen coordenadas geográficas ni información detallada sobre determinados servicios y características del alojamiento que también podrían influir en el precio.
 
-Estas limitaciones se han tenido en cuenta durante el análisis exploratorio y en las decisiones de preparación de los datos.
-
----
-## 3. Planteamiento del problema en términos de Aprendizaje Automático
----
-
-El proyecto se plantea como un problema de **aprendizaje supervisado de regresión**, ya que buscamos predecir una variable numérica continua: el precio por noche de un alojamiento expresado en dólares estadounidenses (USD).
+* **Una sola recogida:** no permite analizar la evolución de los precios ni la estacionalidad.
+* **Valores ausentes codificados como texto:** algunos aparecen como "No encontrado" en lugar de celdas vacías.
+* **Problemas de calidad:** registros duplicados, identificadores dañados y valores erróneos o inconsistentes.
+* **Distribución geográfica desigual:** algunas zonas concentran muchos más anuncios que otras.
+* **Información limitada:** no hay coordenadas ni servicios del alojamiento (piscina, vistas, cercanía a la playa), que también pueden influir en el precio.
 
 ---
-### Variable objetivo (target)
-
-La variable objetivo es PRECIO_USD, que representa el precio por noche del alojamiento.
-
-Durante el EDA observamos que esta variable presenta una distribución muy asimétrica hacia la derecha, debido a la existencia de alojamientos con precios considerablemente superiores a la mayoría.
-
-Por este motivo, se plantea utilizar su transformación logarítmica, log(PRECIO_USD), como variable objetivo durante el entrenamiento. Posteriormente, las predicciones se transformarán nuevamente a dólares para facilitar su interpretación.
-
----
-### Variables predictoras (features)
-
-Se han identificado las siguientes variables como candidatas para explicar el precio:
-
-* Capacidad: MAX_HUESPEDES, que indica el número máximo de personas que puede alojar el establecimiento.
-* Tipo de espacio: ESPACIO_ALOJAMIENTO, que diferencia entre alojamientos completos y habitaciones.
-* Ubicación: UBICACION, que recoge la zona geográfica en la que se encuentra el alojamiento.
-* Condiciones del anuncio: variables relacionadas con la condición de superanfitrión, la reserva inmediata, la llegada autónoma y la cancelación gratuita.
-* Número de baños: CANTIDAD_BAÑOS, cuya utilidad se comprobará comparando los resultados de los modelos con y sin esta variable.
-
----
-## 4. Análisis exploratorio de datos (EDA)
+## 3. Planteamiento en términos de Aprendizaje Automático
 ---
 
-El análisis exploratorio se ha desarrollado mediante un notebook de Jupyter, con el objetivo de conocer la estructura del conjunto de datos, evaluar su calidad, identificar patrones y estudiar las relaciones entre las características de los alojamientos y sus precios.
+Es un problema de **aprendizaje supervisado de regresión**: predecimos una variable numérica continua, el precio por noche en dólares estadounidenses (`PRECIO_USD`).
 
-El dataset original contiene 5.038 registros y 23 columnas.
+**Variable objetivo.** El precio es muy asimétrico hacia la derecha, así que los modelos se entrenan sobre su logaritmo (`LOG_PRECIO`) y las predicciones se devuelven a dólares con la exponencial. En el notebook 03 comprobamos que el logaritmo da mejor resultado que el precio sin transformar en los dos modelos.
 
-Durante el EDA se han trabajado los siguientes aspectos:
+**Variables predictoras del modelo final:**
 
-* **Conocimiento del conjunto de datos:** dimensiones, estructura y tipos de variables.
-* **Calidad de los datos:** identificación de duplicados, valores erróneos, inconsistencias y valores ausentes.
-* **Detección de valores atípicos:** aplicación de los métodos IQR y Z-score, junto con la revisión de los casos identificados.
-* **Análisis de distribuciones:** estudio de variables numéricas y categóricas, incluyendo la transformación logarítmica del precio.
-* **Análisis de relaciones:** comparación de precios según ubicación, capacidad, tipo de espacio y condiciones del anuncio.
-* **Correlaciones:** estudio de la relación entre las variables de tamaño y el precio.
-* **Conclusiones y decisiones:** justificación de las acciones de limpieza, conservación, transformación y selección de variables.
+* Capacidad: `MAX_HUESPEDES`.
+* Tipo de espacio: `ESPACIO_ENTERO` (0 si es habitación, 1 si es alojamiento entero).
+* Zona: una columna 0/1 por zona (`ZONA_...`), con Bayahibe como referencia. Utilizando dummy encoding.
+* Condiciones del anuncio: `ES_SUPER_ANFITRION`, `FLAG_RESERV_INMEDIATA`, `FLAG_CANCELAC_GRATUITA` y `FLAG_LLEGADA_AUTONOMA`.
 
-El notebook recoge los resultados, las visualizaciones y las decisiones tomadas en cada apartado. Las principales conclusiones son:
+También probamos `CANTIDAD_BAÑOS` y una variable creada por nosotros, `BANOS_POR_HUESPED`. Ninguna mejoró el MAE, así que no forman parte del modelo final (notebook 03).
+
+**Métricas.**
+
+* **MAE en dólares (principal):** cuánto se equivoca el modelo de media, en USD por noche. Es fácil de interpretar para un anfitrión y, al ser una media, penaliza los errores grandes en los alojamientos caros.
+* **Mediana del error porcentual (complementaria):** el error en proporción al precio en un anuncio típico. Usamos la mediana porque la media del error porcentual se dispara con los alojamientos muy baratos.
+
+---
+## 4. Proceso y resultados
+---
+
+Cada etapa está en un notebook, que se ejecuta en orden.
+
+| Notebook | Contenido |
+|---|---|
+| `01_EDA` | Análisis exploratorio, limpieza y decisiones. |
+| `02_preparacion` | División en entrenamiento y prueba, imputación, transformaciones y nueva variable. |
+| `03_modelado` | Modelo base y modelos candidatos con validación cruzada. |
+| `04_hiperparametros` | Ajuste de hiperparámetros del árbol de decisión. |
+| `05_evaluacion_final` | Entrenamiento final, evaluación en la prueba, análisis de errores e interpretación. |
+
+### 4.1. Análisis exploratorio (`01_EDA`)
+
+El dataset original tiene 5.038 registros y 23 columnas. Tras la limpieza (duplicados, valores erróneos, ausentes y columnas sin uso) quedan 4.829 anuncios y 14 columnas. Las 14 ubicaciones originales se agrupan en 7 zonas.
+
+Principales conclusiones:
 
 * **La ubicación** es la variable que más separa los precios: la mediana va de 55 USD en Samaná a 850 USD en La Romana.
-* **La capacidad:** el precio sube con el número de huéspedes, de 49 USD en alojamientos para 2 a 644,5 USD en los de 11 a 16, y no de forma proporcional: a partir de 7 huéspedes también sube el precio por persona.
-* **El tipo de espacio:** un alojamiento entero tiene una mediana de 99 USD frente a 58 USD de una habitación.
+* **La capacidad:** el precio sube con el número de huéspedes, de 49 USD en alojamientos para 2 a 644,5 USD en los de 11 a 16. A partir de 7 huéspedes también sube el precio por persona.
+* **El tipo de espacio:** un alojamiento entero tiene una mediana de 99 USD, frente a 58 USD de una habitación.
 * **Las condiciones de reserva y el distintivo de superanfitrión** se asocian a diferencias menores, de 8 a 30 USD en la mediana.
 * **El tipo de alojamiento y aceptar mascotas** apenas separan precios, y las etiquetas que ponen los anfitriones no siempre son fiables.
+* **Títulos repetidos:** 388 de los 4.829 anuncios comparten título con otro. Para que el mismo alojamiento no aparezca a la vez en entrenamiento y prueba, la división se hace por título.
+
+### 4.2. Preparación (`02_preparacion`)
+
+* **División:** separamos los títulos (no los anuncios) en 80 % entrenamiento y 20 % prueba con `train_test_split`. Resultado: 3.862 anuncios de entrenamiento y 967 de prueba, sin ningún título compartido. La prueba no se usa hasta el notebook 05.
+* **Imputación con medianas del entrenamiento:** `MAX_HUESPEDES` según el tipo de espacio y `CANTIDAD_BAÑOS` según la capacidad. Las mismas medianas se aplican a la prueba.
+* **Transformaciones:** logaritmo del precio y variables 0/1 para el tipo de espacio y la zona.
+* **Nueva variable:** `BANOS_POR_HUESPED`, para medir la holgura del alojamiento.
+
+### 4.3. Modelo base y candidatos (`03_modelado`)
+
+Todos los modelos se evalúan con validación cruzada de 5 particiones sobre el entrenamiento (`GroupKFold`, agrupando por título).
+
+| Modelo | MAE (USD) | Mediana del error |
+|---|---|---|
+| Modelo base: mediana por zona y tipo de espacio | 140,0 | 45,4 % |
+| Regresión lineal (log) | 108,3 | 34,7 % |
+| Regresión lineal (precio sin transformar) | 160,7 | 82,8 % |
+| Árbol de decisión por defecto (log) | 108,1 | 33,2 % |
+| Árbol de decisión por defecto (precio sin transformar) | 117,5 | 35,8 % |
+
+Decisiones: entrenar sobre el logaritmo, no usar las variables de baños y llevar el árbol al ajuste de hiperparámetros, porque sobreajusta (71,9 USD de MAE en entrenamiento frente a 108,1 en validación, con 760 hojas).
+
+### 4.4. Hiperparámetros (`04_hiperparametros`)
+
+Ajustamos `max_depth` y `min_samples_leaf` con `GridSearchCV` y la misma validación cruzada. La mejor combinación es `max_depth=None` y `min_samples_leaf=10`: el MAE en validación baja de 108,1 a **97,8 USD** (mediana del error 32,5 %), mejor que la regresión lineal (108,3 USD). El árbol final tiene 14 niveles y 206 hojas.
+
+### 4.5. Evaluación final (`05_evaluacion_final`)
+
+Entrenamos el modelo elegido y lo evaluamos una sola vez en la prueba:
+
+| Modelo | MAE (USD) | Mediana del error |
+|---|---|---|
+| **Árbol de decisión final (log)** | **122,4** | **33,6 %** |
+| Regresión lineal (log) | 133,7 | 35,8 % |
+| Modelo base | 170,2 | 48,8 % |
+
+El árbol mantiene el mejor resultado. El MAE sube respecto a la validación (97,8 USD) porque la prueba tiene más anuncios de La Romana, la zona más cara (8,1 % frente a 5,8 % en entrenamiento). La mediana del error apenas cambia (33,6 % frente a 32,5 %).
+
+Error en la prueba por tramo de precio:
+
+| Precio real | Anuncios | MAE (USD) | Mediana del error |
+|---|---|---|---|
+| Hasta 50 USD | 214 | 25,0 | 57,3 % |
+| 50-100 USD | 315 | 27,5 | 24,6 % |
+| 100-200 USD | 200 | 59,4 | 30,6 % |
+| 200-500 USD | 150 | 131,1 | 37,5 % |
+| Más de 500 USD | 88 | 827,5 | 49,8 % |
+
+Las variables que más usa el árbol son la capacidad (`MAX_HUESPEDES`) y la zona, sobre todo La Romana y Santo Domingo.
 
 ---
-## 5. Plan de trabajo
+## 5. Conclusiones
 ---
 
-El proyecto se desarrollará de forma progresiva, siguiendo las distintas fases del proceso de Aprendizaje Automático.
+* **Respuesta a la pregunta de negocio:** el árbol de decisión estima el precio por noche a partir de la zona, el tipo de espacio, la capacidad y las condiciones de reserva, con un error medio de 122,4 USD y una mediana del error del 33,6 % en la prueba. Mejora en 47,8 USD de MAE al modelo base, que representa lo que haría un anfitrión que compara con anuncios parecidos de su zona.
+* **Dónde es útil:** en los alojamientos de 50 a 200 USD por noche, 515 de los 967 anuncios de la prueba, el MAE está entre 27,5 y 59,4 USD y la mediana del error entre 24,6 % y 30,6 %.
+* **Dónde hay que tener cuidado:** en los alojamientos de más de 200 USD por noche, sobre todo en La Romana, el error en dólares es muy alto y el modelo tiende a predecir de menos; ahí solo sirve como orientación. En los de hasta 50 USD el error en dólares es bajo, pero en proporción al precio es el más alto, y el modelo tiende a predecir de más.
+* **Explicabilidad:** el modelo se apoya sobre todo en la capacidad y la zona, lo que permite explicar al anfitrión de dónde sale el precio sugerido.
 
-| Fase | Objetivo |
-|---|---|
-| 1. Formulación del problema | Identificación del problema de negocio y definición del objetivo de predicción. | 
-| 2. Obtención y comprensión de los datos | Selección del dataset e identificación de sus variables. |
-| 3. Análisis exploratorio (EDA) | Análisis de tipos, distribuciones, valores ausentes, errores, duplicados, valores atípicos y relaciones entre variables. | 
-| 4. Preparación de los datos | Limpieza, selección de variables y definición de las transformaciones necesarias para el modelado. | 
-| 5. Entrenamiento de modelos | Desarrollo de modelos de regresión y comparación de diferentes alternativas. |
-| 6. Selección de hiperparámetros | Ajuste de los hiperparámetros del árbol de decisión (profundidad máxima y mínimo de anuncios por hoja) mediante validación cruzada sobre el conjunto de entrenamiento. | 
-| 7. Evaluación de resultados | Evaluación del rendimiento mediante métricas de error y análisis de las predicciones. |
-| 8. Conclusiones | Interpretación de los resultados y valoración de la utilidad del modelo para el problema de negocio. | 
+**Limitaciones:**
+
+* No hay datos de ocupación: el modelo estima el precio habitual del mercado, no el precio óptimo.
+* Los datos son de una sola recogida, sin estacionalidad.
+* No hay ubicación exacta ni servicios del alojamiento, que pueden explicar parte del error en los alojamientos de lujo.
+* Algunas etiquetas que ponen los anfitriones no son fiables (villas etiquetadas como habitación).
+* Muchos anuncios con exactamente las mismas características tienen precios distintos: con estas variables hay una parte del precio que ningún modelo puede explicar.
+* El árbol predice la media de cada hoja, lo que acerca sus predicciones a precios intermedios: tiende a predecir de más en los alojamientos baratos y de menos en los caros.
 
 ---
 ## 6. Estructura del repositorio
 ---
 
+```
 ML-Project-1/
 ├── README.md
-├── requirements.txt                      # librerías necesarias
+├── requirements.txt                      # librerías y versiones utilizadas
 ├── .gitignore
 ├── data/
-│   └── raw/
-│       └── Hospedajes_RD-CLEANED.csv     # dataset original (Mendeley Data)
+│   ├── raw/
+│   │   └── Hospedajes_RD-CLEANED.csv     # dataset original (Mendeley Data)
+│   └── processed/
+│       ├── hospedajes_eda.csv            # datos limpios, generado por 01_EDA
+│       ├── train.csv                     # entrenamiento, generado por 02_preparacion
+│       └── test.csv                      # prueba, generado por 02_preparacion
 ├── notebooks/
-│   ├── 01_EDA.ipynb                      # análisis exploratorio, decisiones y conclusiones
-│   └── archivo_primera_entrega/          # versión de la primera entrega, como registro
+│   ├── 01_EDA.ipynb
+│   ├── 02_preparacion.ipynb
+│   ├── 03_modelado.ipynb
+│   ├── 04_hiperparametros.ipynb
+│   ├── 05_evaluacion_final.ipynb
+│   └── archivo_primera_entrega/          # notebooks de la primera entrega, como registro
 └── html/
-    ├── 01_EDA.html
+    ├── 01_EDA.html ... 05_evaluacion_final.html
     └── archivo_primera_entrega/
+```
 
----
-
-### Descripción de los directorios y archivos
-
-* `data/raw/`: contiene el conjunto de datos original utilizado en el proyecto.
-* `notebooks/`: contiene los notebooks de Jupyter con los análisis realizados.
-* `notebooks/archivo_primera_entrega/` y `html/archivo_primera_entrega/`: conservan la versión entregada en la primera entrega, como registro de los cambios realizados.
-* `html/`: contiene las versiones HTML de los notebooks para facilitar su consulta sin necesidad de ejecutarlos.
-* `README.md`: describe el problema de negocio, el origen de los datos, el enfoque técnico, el plan de trabajo y las instrucciones de ejecución.
-* `requirements.txt`: recoge las dependencias de Python necesarias para ejecutar el proyecto.
-* `.gitignore`: indica los archivos que Git no debe incluir en el repositorio.
+* `data/raw/`: dataset original, sin modificar.
+* `data/processed/`: datos generados por los notebooks 01 y 02, que leen los notebooks siguientes.
+* `notebooks/`: notebooks de la entrega final, uno por etapa.
+* `notebooks/archivo_primera_entrega/` y `html/archivo_primera_entrega/`: versión de la primera entrega, como registro de los cambios realizados. No forman parte del proceso final.
+* `html/`: cada notebook exportado a HTML, para consultarlo sin ejecutarlo.
 
 ---
 ## 7. Instrucciones para ejecutar el proyecto
 ---
 
-Para reproducir el análisis exploratorio es necesario disponer de Python y Jupyter Notebook o JupyterLab.
+**Requisitos:** Python 3.11. Con Python 3.14, `ydata-profiling` falla al instalarse.
 
 ### 7.1. Clonar el repositorio
 
-Desde una terminal, ejecutar:
+```bash
+git clone https://github.com/danygs222/ML-Project-1.git
+cd ML-Project-1
+```
 
-    git clone https://github.com/danygs222/ML-Project-1.git
-    cd ML-Project-1
+### 7.2. Crear un entorno e instalar las dependencias
 
-### 7.2. Crear un entorno virtual (recomendado)
+Con conda:
 
-    python -m venv .venv
+```bash
+conda create -n ml-cunef python=3.11
+conda activate ml-cunef
+pip install -r requirements.txt
+```
 
-Para activar el entorno en Windows:
+O con venv, si Python 3.11 es la versión instalada:
 
-    .venv\Scripts\activate
+```bash
+python -m venv .venv
+.venv\Scripts\activate        # en Windows
+source .venv/bin/activate     # en macOS o Linux
+pip install -r requirements.txt
+```
 
-Para activarlo en macOS o Linux:
+`requirements.txt` fija las versiones con las que se ejecutaron los notebooks, para que los resultados sean reproducibles. `setuptools<81` es necesario porque `ydata-profiling` usa `pkg_resources`.
 
-    source .venv/bin/activate
+### 7.3. Ejecutar los notebooks
 
-### 7.3. Instalar las dependencias
+```bash
+jupyter lab
+```
 
-    pip install -r requirements.txt
+Ejecutar los notebooks de `notebooks/` en orden, de `01_EDA` a `05_evaluacion_final`. El 01 genera `hospedajes_eda.csv`; el 02 lo lee y genera `train.csv` y `test.csv`, que usan los notebooks 03 a 05.
 
-### 7.4. Ejecutar el notebook
+Los notebooks usan rutas relativas (`../data/...`), así que hay que conservar la estructura de carpetas. El dataset original se lee con la codificación `cp1252`.
 
-Desde el directorio principal del proyecto, iniciar JupyterLab:
+También se pueden consultar los resultados sin ejecutar el código, en los archivos de `html/`.
 
-    jupyter lab
-
-Una vez abierto, acceder a `notebooks/01_EDA.ipynb` y ejecutar las celdas en orden.
-
-**Importante:** el notebook utiliza la ruta relativa `../data/raw/Hospedajes_RD-CLEANED.csv` para cargar los datos y la codificación `cp1252` para leer correctamente los caracteres especiales del archivo. Es necesario conservar la estructura de directorios indicada para que la lectura del dataset funcione correctamente.
-
-También se puede consultar el análisis sin ejecutar el código mediante el archivo HTML disponible en el directorio `html/`.
-
---- 
+---
 ## 8. Control de versiones
 ---
 
-El desarrollo del proyecto se realiza mediante Git y GitHub, utilizando ramas independientes para los integrantes del grupo y una rama principal (`main`) que contiene la versión integrada del trabajo.
-
-El repositorio permite mantener un registro de los cambios realizados mediante commits y facilita la colaboración entre los integrantes del equipo.
-
-Repositorio del proyecto: https://github.com/danygs222/ML-Project-1
+El proyecto se desarrolló con Git y GitHub. Cada integrante trabajó en su propia rama y los cambios se integraron en `main` mediante pull requests. La versión evaluable es la de la rama `main`.
 
 ---
 ## Referencias
 ---
+
+Airbnb. (s. f.). *Use Smart Pricing to automatically adjust your prices based on demand*. https://www.airbnb.com/help/article/1168
 
 Foroughifar, M., & Mehta, N. (2026). The challenges of deploying an algorithmic pricing tool: Evidence from Airbnb. *Marketing Science*. https://doi.org/10.1287/mksc.2024.0964
 
@@ -241,6 +285,6 @@ Grullón Jiménez, J. M., & Mariano, D. (2024). *Airbnb places in Dominican Repu
 
 Presidencia de la República Dominicana. (2026, 8 de enero). *RD alcanza récord histórico en llegada: 1.4 millones de visitantes en diciembre y 11,676,901 en todo el año*. https://presidencia.gob.do/noticias/rd-alcanza-record-historico-en-llegada-14-millones-de-visitantes-en-diciembre-y-11676901
 
-PriceLabs. (s. f.). *Plans and pricing*. Recuperado el 12 de diciembre de 2026, de https://hello.pricelabs.co/plans/
+PriceLabs. (s. f.). *Plans and pricing*. https://hello.pricelabs.co/plans/
 
 Vanian, J. (2015, 12 de noviembre). *Airbnb makes it easier for hosts to rake in the cash*. *Fortune*. https://fortune.com/2015/11/12/airbnb-prices-rent-money/
