@@ -27,7 +27,7 @@ Por ello, proponemos desarrollar un modelo de Aprendizaje Automático que estime
 
 **Pregunta de negocio:**
 
-¿Cuál es el precio por noche adecuado según el mercado para un alojamiento con una zona, un tipo de espacio, una capacidad y condiciones de reserva determinadas?
+¿Qué precio por noche puede tomar como referencia un anfitrión en República Dominicana según la zona, el tipo de espacio, la capacidad y las condiciones de reserva de su alojamiento?
 
 El objetivo es ofrecer una estimación que sirva de referencia a los anfitriones para tomar decisiones de fijación de precios.
 
