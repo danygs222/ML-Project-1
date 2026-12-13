@@ -27,7 +27,7 @@ En referencia a lo anterior, se propone desarrollar un modelo de Aprendizaje Aut
 
 **Pregunta de negocio:** 
 
-¿Qué precio por noche es coherente con el mercado para un alojamiento con unas características dadas (tipo, zona, capacidad, habitaciones, baños y condiciones de reserva)?
+¿Cuál es el precio por noche adecuado según el mercado para un alojamiento con una zona, un tipo de espacio, una capacidad y condiciones de reserva determinadas?
 
 El objetivo es ofrecer una estimación que sirva de referencia a los anfitriones para tomar decisiones de fijación de precios. 
 
