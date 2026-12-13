@@ -7813,7 +7813,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
@@ -7836,7 +7836,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="0.-Contexto-del-problema"><strong>0. Contexto del problema</strong><a class="anchor-link" href="#0.-Contexto-del-problema">¶</a></h2><p>Según datos de la <a href="https://presidencia.gob.do/noticias/rd-alcanza-record-historico-en-llegada-14-millones-de-visitantes-en-diciembre-y-11676901">Presidencia de la República Dominicana</a>, en 2025 el país recibió 11.676.901 visitantes, un récord histórico. Parte de esa demanda se aloja en alquileres turísticos publicados en plataformas como Airbnb.</p>
-<p>Para un anfitrión, fijar el precio es una de las decisiones con más impacto. Si se pasa, pierde reservas frente a alojamientos comparables. Si se queda corto, deja ingresos sin cobrar. La pregunta que intenta responder este proyecto es: <strong>¿qué precio por noche es coherente con el mercado para un alojamiento de unas características dadas (zona, tipo de espacio, capacidad y condiciones de reserva)?</strong></p>
+<p>Para un anfitrión, fijar el precio es una de las decisiones con más impacto. Si se pasa, pierde reservas frente a alojamientos comparables. Si se queda corto, deja ingresos sin cobrar. La pregunta que intenta responder este proyecto es: <strong>¿Qué precio por noche puede tomar como referencia un anfitrión en República Dominicana según la zona, el tipo de espacio, la capacidad y las condiciones de reserva de su alojamiento?</strong></p>
 <p><strong>Carencias de las soluciones actuales.</strong> Comparar anuncios a mano es lento y subjetivo. La herramienta de precios de Airbnb, <a href="https://www.airbnb.com/help/article/1168">Smart Pricing</a>, ajusta el precio según la demanda, pero solo indica que usa "cientos de factores" sin detallar cuáles ni cómo pesa cada uno, por lo que el anfitrión no sabe qué características de su alojamiento determinan el precio.</p>
 <p><strong>Datos:</strong> Airbnb Places in Dominican Republic (Mendeley Data, 2024) <a href="https://doi.org/10.17632/vpvbx5hypr.1">DOI 10.17632/vpvbx5hypr.1</a>. Usamos la versión <code>Hospedajes_RD-CLEANED</code>, sin imputar, para hacer nosotros el tratamiento de los ausentes.</p>
 <p><strong>Planteamiento:</strong> aprendizaje supervisado, problema de <strong>regresión</strong>. La variable objetivo es <code>PRECIO_USD</code>. El modelo se usaría en el momento de publicar un anuncio, así que solo puede usar información que el anfitrión conoce antes de recibir huéspedes. Como el dataset no incluye datos de ocupación, el modelo estimará el precio habitual del mercado, no el precio óptimo.</p>
@@ -7859,7 +7859,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># El fichero está en codificación Windows (cp1252); con utf-8 las tildes y la Ñ salen rotas</span>
@@ -7874,7 +7874,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">df_raw</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
@@ -7896,7 +7896,7 @@ a.anchor-link {
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[3]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[4]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -8084,7 +8084,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"Filas duplicadas exactas:"</span><span class="p">,</span> <span class="n">df_raw</span><span class="o">.</span><span class="n">duplicated</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
@@ -8115,7 +8115,7 @@ UBICACION de las filas duplicadas: ['Samaná']
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">columnas_ver</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"TITULO_ALOJAMIENTO"</span><span class="p">,</span> <span class="s2">"TIPO_ALOJAMIENTO"</span><span class="p">,</span> <span class="s2">"UBICACION"</span><span class="p">,</span> <span class="s2">"PRECIO_USD"</span><span class="p">,</span> <span class="s2">"MAX_HUESPEDES"</span><span class="p">]</span>
@@ -8130,7 +8130,7 @@ UBICACION de las filas duplicadas: ['Samaná']
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[5]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[8]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -9756,7 +9756,7 @@ Name: MAX_HUESPEDES, dtype: float64</pre>
 <li><strong><code>MAX_HUESPEDES</code>:</strong> será la variable principal de tamaño, por ser la más completa de las cuatro (5,7 % de ausentes). Como casi todos sus ausentes son habitaciones, imputaremos con la mediana de cada tipo de espacio y no con la mediana general, que asignaría a las habitaciones más huéspedes de lo habitual. La imputación se aplicará en la siguiente entrega, después de separar train y test, calculando las medianas solo con el conjunto de entrenamiento.</li>
 <li><strong><code>CANTIDAD_CAMAS</code> y <code>CANTIDAD_HABITACIONES</code>:</strong> no se imputan por ahora. Camas tiene casi un 20 % de ausentes. Si se usan en el modelo se decide en el apartado 5.4, al ver su relación con <code>MAX_HUESPEDES</code>.</li>
 <li><strong><code>CANTIDAD_BAÑOS</code>:</strong> no se imputa por ahora. En la siguiente entrega compararemos si añadirla mejora el modelo; solo en ese caso se imputará.</li>
-<li><strong><code>TITULO_ALOJAMIENTO</code>:</strong> no se trata, porque no entra en el modelo.</li>
+<li><strong><code>TITULO_ALOJAMIENTO</code>:</strong> no se trata, porque no entra en el modelo para predecir, pero si para agrupar.</li>
 </ul>
 </div>
 </div>
