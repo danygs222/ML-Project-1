@@ -203,6 +203,10 @@ ML-Project-1/
 │       ├── hospedajes_eda.csv            # datos limpios, generado por 01_EDA
 │       ├── train.csv                     # entrenamiento, generado por 02_preparacion
 │       └── test.csv                      # prueba, generado por 02_preparacion
+├── docs/
+│   └── diccionario_variables.md          # significado y uso de cada variable
+├── images/                               # gráficos utilizados en la memoria
+├── models/                               # explica por qué no se guarda el modelo
 ├── notebooks/
 │   ├── 01_EDA.ipynb
 │   ├── 02_preparacion.ipynb
@@ -210,6 +214,8 @@ ML-Project-1/
 │   ├── 04_hiperparametros.ipynb
 │   ├── 05_evaluacion_final.ipynb
 │   └── archivo_primera_entrega/          # notebooks de la primera entrega, como registro
+├── reports/
+│   └── Memoria_Grupo7_Precio_Airbnb_RD.pdf   # memoria del proyecto
 └── html/
     ├── 01_EDA.html ... 05_evaluacion_final.html
     └── archivo_primera_entrega/
@@ -220,6 +226,10 @@ ML-Project-1/
 * `notebooks/`: notebooks de la entrega final, uno por etapa.
 * `notebooks/archivo_primera_entrega/` y `html/archivo_primera_entrega/`: versión de la primera entrega, como registro de los cambios realizados. No forman parte del proceso final.
 * `html/`: cada notebook exportado a HTML, para consultarlo sin ejecutarlo.
+* `docs/`: diccionario de variables.
+* `images/`: gráficos generados por los notebooks y utilizados en la memoria.
+* `models/`: el modelo final no se guarda porque se reentrena en segundos con el notebook 05.
+* `reports/`: memoria del proyecto en PDF.
 
 ---
 ## 7. Instrucciones para ejecutar el proyecto
