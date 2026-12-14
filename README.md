@@ -83,10 +83,10 @@ Es un problema de **aprendizaje supervisado de regresión**: predecimos una vari
 
 * Capacidad: `MAX_HUESPEDES`.
 * Tipo de espacio: `ESPACIO_ENTERO` (0 si es habitación, 1 si es alojamiento entero).
-* Zona: una columna 0/1 por zona (`ZONA_...`), con Bayahibe como referencia. Utilizando dummy encoding.
+* Zona: una columna 0/1 por zona (ZONA_...), con dummy encoding: Bayahibe es la referencia y no tiene columna propia.
 * Condiciones del anuncio: `ES_SUPER_ANFITRION`, `FLAG_RESERV_INMEDIATA`, `FLAG_CANCELAC_GRATUITA` y `FLAG_LLEGADA_AUTONOMA`.
 
-También probamos `CANTIDAD_BAÑOS` y una variable creada por nosotros, `BANOS_POR_HUESPED`. Ninguna mejoró el MAE, así que no forman parte del modelo final (notebook 03).
+**Selección de variables.** En el EDA descartamos las 8 variables de valoraciones y reseñas, porque no existen cuando se publica el anuncio (fuga de información); las habitaciones y las camas, porque aportan casi lo mismo que la capacidad (correlación de 0,88 y 0,90 con `MAX_HUESPEDES`); el tipo de alojamiento, porque sus categorías tienen precios parecidos y la diferencia entre habitación y alojamiento entero ya la recoge el tipo de espacio; y la aceptación de mascotas, porque no separa precios. En el notebook 03 probamos además `CANTIDAD_BAÑOS` y una variable creada por nosotros, `BANOS_POR_HUESPED`: ninguna mejoró el MAE, así que no forman parte del modelo final.
 
 **Métricas.**
 
@@ -139,15 +139,15 @@ Todos los modelos se evalúan con validación cruzada de 5 particiones sobre el 
 | Árbol de decisión por defecto (log) | 108,1 | 33,2 % |
 | Árbol de decisión por defecto (precio sin transformar) | 117,5 | 35,8 % |
 
-Decisiones: entrenar sobre el logaritmo, no usar las variables de baños y llevar el árbol al ajuste de hiperparámetros, porque sobreajusta (71,9 USD de MAE en entrenamiento frente a 108,1 en validación, con 760 hojas).
+Decisiones: entrenar sobre el logaritmo, no usar las variables de baños y llevar el árbol al ajuste de hiperparámetros, porque sobreajusta (71,9 USD de MAE en entrenamiento frente a 108,1 en validación, con 760 hojas). En cada partición, los modelos se entrenan con el 80 % de los títulos y se evalúan con el 20 % restante; el modelo base calcula sus medianas solo con la parte de entrenamiento.
 
 ### 4.4. Hiperparámetros (`04_hiperparametros`)
 
-Ajustamos `max_depth` y `min_samples_leaf` con `GridSearchCV` y la misma validación cruzada. La mejor combinación es `max_depth=None` y `min_samples_leaf=10`: el MAE en validación baja de 108,1 a **97,8 USD** (mediana del error 32,5 %), mejor que la regresión lineal (108,3 USD). El árbol final tiene 14 niveles y 206 hojas.
+Ajustamos max_depth (3, 4, 5, 6, 8, 10, 12 y sin límite) y min_samples_leaf (1, 5, 10, 20 y 50) con GridSearchCV, la misma validación cruzada agrupada por título y el MAE como criterio. La mejor combinación es `max_depth=None` y `min_samples_leaf=10`: el MAE en validación baja de 108,1 a **97,8 USD** (mediana del error 32,5 %), mejor que la regresión lineal (108,3 USD). El árbol final tiene 14 niveles y 206 hojas.
 
 ### 4.5. Evaluación final (`05_evaluacion_final`)
 
-Entrenamos el modelo elegido y lo evaluamos una sola vez en la prueba:
+Entrenamos el modelo elegido con todo el conjunto de entrenamiento (3.862 anuncios) y lo evaluamos una sola vez en la prueba (967 anuncios), que no se había usado en ninguna decisión:
 
 | Modelo | MAE (USD) | Mediana del error |
 |---|---|---|
@@ -173,7 +173,7 @@ Las variables que más usa el árbol son la capacidad (`MAX_HUESPEDES`) y la zon
 ## 5. Conclusiones
 ---
 
-* **Respuesta a la pregunta de negocio:** el árbol de decisión estima el precio por noche a partir de la zona, el tipo de espacio, la capacidad y las condiciones de reserva, con un error medio de 122,4 USD y una mediana del error del 33,6 % en la prueba. Mejora en 47,8 USD de MAE al modelo base, que representa lo que haría un anfitrión que compara con anuncios parecidos de su zona.
+* **Respuesta a la pregunta de negocio:** el árbol de decisión estima un precio de referencia por noche a partir de la zona, el tipo de espacio, la capacidad y las condiciones de reserva, con un error medio de 122,4 USD y una mediana del error del 33,6 % en la prueba. Mejora en 47,8 USD de MAE al modelo base, que representa lo que haría un anfitrión que compara con anuncios parecidos de su zona.
 * **Dónde es útil:** en los alojamientos de 50 a 200 USD por noche, 515 de los 967 anuncios de la prueba, el MAE está entre 27,5 y 59,4 USD y la mediana del error entre 24,6 % y 30,6 %.
 * **Dónde hay que tener cuidado:** en los alojamientos de más de 200 USD por noche, sobre todo en La Romana, el error en dólares es muy alto y el modelo tiende a predecir de menos; ahí solo sirve como orientación. En los de hasta 50 USD el error en dólares es bajo, pero en proporción al precio es el más alto, y el modelo tiende a predecir de más.
 * **Explicabilidad:** el modelo se apoya sobre todo en la capacidad y la zona, lo que permite explicar al anfitrión de dónde sale el precio sugerido.
